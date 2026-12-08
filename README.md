@@ -184,7 +184,7 @@ function notify(t,b){NL.unshift({t:t,b:b,d:new Date().toLocaleString()});NL=NL.s
 function askNotif(){if(!('Notification' in window))return alert('ይህ አሳራፍ ማሳወቂያ አይደግፍም። ማሳወቂያዎች በመተግበሪያው ውስጥ ይታያሉ።');
  try{Promise.resolve(Notification.requestPermission()).then(function(r){alert(r==='granted'?'ተፈቅዷል':'አልተፈቀደም ('+r+')። ማሳወቂያዎች በመተግበሪያው ውስጥ ይታያሉ።');render()})}catch(e){alert('አልተረዳም። ማሳወቂያዎች በመተግበሪያው ውስጥ ይታያሉ።')}}
 var _m2=views.more;views.more=function(){var ps=('Notification' in window)?Notification.permission:'-';
- return '<div class="card"><b>🔔 ማሳወቂያ: '+(ps==='granted'?'ተፈቅዷል ✅':ps==='denied'?'ተከልክሏል ❌':'አልተፈቀደም')+'</b><div class="mu">መተግበሪያው ክፍት ሲሆን ማሳወቂያ ከላይ ባነር እና ንዘራ ይመጣል።</div></div><div class="card"><b>የቅርብ ማሳወቂያዎች</b>'+(NL.length?NL.slice(0,10).map(function(n){return '<div style="margin-top:6px"><b>'+esc(n.t)+'</b> '+esc(n.b)+'<div class="mu">'+esc(n.d)+'</div></div>'}).join(''):'<div class="mu">ምንም የለም</div>')+'</div>'+_m2()};
+ return '<div class="card"><b>🔔 ማሳወቂያ: '+(ps==='granted'?'ተፈቅዷል ✅':ps==='denied'?')+'</b><div class="mu">መተግበሪያው ክፍት ሲሆን ማሳወቂያ ከላይ ባነር እና ንዘራ ይመጣል።</div></div><div class="card"><b>የቅርብ ማሳወቂያዎች</b>'+(NL.length?NL.slice(0,10).map(function(n){return '<div style="margin-top:6px"><b>'+esc(n.t)+'</b> '+esc(n.b)+'<div class="mu">'+esc(n.d)+'</div></div>'}).join(''):'<div class="mu">ምንም የለም</div>')+'</div>'+_m2()};
 var rd='';
 function dkey(d){if(isNaN(d.getTime()))return '';var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
 function dayOf(i){return i.sdi||(i.sdate?dkey(new Date(i.sdate)):'')}
